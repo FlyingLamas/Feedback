@@ -1,0 +1,35 @@
+{%  extends "reviews/base.html" %}
+
+{% block title %}
+    Your Review
+{% endblock %}
+
+{% block content %}
+    <form action = "/" method = "POST">
+        {% comment %} method = POST, means we want post request and not the default get request. {% endcomment %}
+        {% csrf_token %}
+        {% comment %} {{ form }} {% endcomment %}
+        {% comment %} Initially this was used but later for loop was used because otherwise we were writing it three times{% endcomment %}
+        {% comment %} <div class = "form-control {% if form.user_name.errors %}errors{% endif %}">
+            {{ form.user_name.label_tag }}
+            {{ form.user_name }}
+            {{ form.user_name.errors }}
+        </div> {% endcomment %}
+
+        {% for field in form %}
+            <div class = "form-control {% if field.errors %}errors{% endif %}">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+           </div>
+        {% endfor %}
+
+        {% comment %} <label for = "username">Your name</label>
+        <input id = "username" name = "username" type = "text"> {% endcomment %}
+        {% comment %} the for and id = username has to be same but the name = username is completley unrelated to them. This 3rd one could have been any text. {% endcomment %}
+        <button type = "submit">Send</button>
+        {% comment %} type = "submit" is the default which can be omitted. Th other option can be button, but with button the form is not submitted. {% endcomment %}
+    </form>
+{% endblock %}
+
+

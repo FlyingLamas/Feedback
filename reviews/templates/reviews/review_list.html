@@ -1,0 +1,17 @@
+{% extends "reviews/base.html" %}
+
+{% block title %}
+    All Reviews
+{% endblock %}
+
+{% block content %}
+    <ul>
+        {% comment %} {% for review in reviews %} {% endcomment %} 
+        {% comment %} Above line was used for template view, but since we changed to list view, reviews was changed to object_list {% endcomment %}
+        {% for review in object_list %}
+            <li>{{ review.user_name }} (Rating: {{ review.rating }})</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
+
+
